@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard - We Wonder Wave</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <!-- Prevent FOUC (white flash) before dark mode loads -->
+    <script>
+      (function() {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' && document.documentElement) {
+          document.documentElement.classList.add('dark-mode');
+          if (document.body) document.body.classList.add('dark-mode');
+        }
+      })();
+    </script>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">
+            <img src="images/map.jpg" alt="We Wonder Wave Logo" class="logo-img">
+            <h1>We Wonder Wave </h1>
+        </div>
+        <div class="nav-center">
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tips.html">Travel Tips</a></li>
+            </ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark Mode">🌙</button>
+    </nav>
+
+    <main>
+        <section class="intro-section">
+            <h2>Your Dashboard</h2>
+            <p>Manage your profile, view saved preferences, and log out from here.</p>
+        </section>
+
+        <section class="preferences-section">
+            <h2>Profile</h2>
+            <div id="profileInfo" class="card" style="max-width:700px;margin:1rem auto;padding:1rem;">
+                <p><strong>Name:</strong> <span id="profileName"></span></p>
+                <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                <button id="logoutBtn" class="secondary-btn">Logout</button>
+            </div>
+        </section>
+
+        <section class="preferences-section">
+            <h2>Messages Inbox <span id="unreadCount"></span></h2>
+            <div id="messagesInbox"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // protect page and display user
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getCurrentUser();
+            if (!user) {
+                location.href = 'login.html';
+                return;
+            }
+            document.getElementById('profileName').textContent = user.name || '';
+            document.getElementById('profileEmail').textContent = user.email || '';
+
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    logoutUser();
+                    location.href = 'index.html';
+                });
+            }
+
+            const inbox = document.getElementById('messagesInbox');
+            const unreadCount = document.getElementById('unreadCount');
+
+            function readMessages() {
+                try {
+                    const rawMessages = localStorage.getItem('contact_messages');
+                    const parsedMessages = rawMessages ? JSON.parse(rawMessages) : [];
+                    return Array.isArray(parsedMessages) ? parsedMessages : [];
+                } catch {
+                    return [];
+                }
+            }
+
+            function saveMessages(messages) {
+                localStorage.setItem('contact_messages', JSON.stringify(messages));
+            }
+
+            function renderMessages() {
+                const messages = readMessages();
+                const unreadMessages = messages.filter(message => !message.read).length;
+
+                unreadCount.textContent = `Unread: ${unreadMessages}`;
+
+                if (!messages.length) {
+                    inbox.innerHTML = '<p>No messages yet.</p>';
+                    return;
+                }
+
+                inbox.innerHTML = '';
+
+                messages.forEach((message, index) => {
+                    const messageCard = document.createElement('div');
+                    messageCard.className = 'card';
+
+                    const nameLine = document.createElement('p');
+                    nameLine.innerHTML = '<strong>Name:</strong> ';
+                    nameLine.append(document.createTextNode(message.name || ''));
+
+                    const emailLine = document.createElement('p');
+                    emailLine.innerHTML = '<strong>Email:</strong> ';
+                    emailLine.append(document.createTextNode(message.email || ''));
+
+                    const messageLine = document.createElement('p');
+                    messageLine.innerHTML = '<strong>Message:</strong> ';
+                    messageLine.append(document.createTextNode(message.message || ''));
+
+                    const dateLine = document.createElement('p');
+                    dateLine.innerHTML = '<strong>Date:</strong> ';
+                    dateLine.append(document.createTextNode(message.date || ''));
+
+                    const buttonRow = document.createElement('div');
+
+                    const markAsReadButton = document.createElement('button');
+                    markAsReadButton.type = 'button';
+                    markAsReadButton.className = 'secondary-btn';
+                    markAsReadButton.textContent = 'Mark as Read';
+                    markAsReadButton.disabled = Boolean(message.read);
+                    markAsReadButton.addEventListener('click', () => {
+                        const updatedMessages = readMessages();
+                        if (updatedMessages[index]) {
+                            updatedMessages[index].read = true;
+                            saveMessages(updatedMessages);
+                            renderMessages();
+                        }
+                    });
+
+                    const deleteButton = document.createElement('button');
+                    deleteButton.type = 'button';
+                    deleteButton.className = 'secondary-btn';
+                    deleteButton.textContent = 'Delete';
+                    deleteButton.addEventListener('click', () => {
+                        const updatedMessages = readMessages();
+                        updatedMessages.splice(index, 1);
+                        saveMessages(updatedMessages);
+                        renderMessages();
+                    });
+
+                    buttonRow.append(markAsReadButton, deleteButton);
+                    messageCard.append(nameLine, emailLine, messageLine, dateLine, buttonRow);
+                    inbox.appendChild(messageCard);
+                });
+            }
+
+            renderMessages();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Wonder Wave - Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <!-- Prevent FOUC (white flash) before dark mode loads -->
+    <script>
+      (function() {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' && document.documentElement) {
+          document.documentElement.classList.add('dark-mode');
+          if (document.body) document.body.classList.add('dark-mode');
+        }
+      })();
+    </script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">
+            <img src="images/map.jpg" alt="We Wonder Wave Logo" class="logo-img">
+            <h1>We Wonder Wave </h1>
+        </div>
+
+        <div class="nav-center">
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+
+                <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="tips.html">Travel Tips</a></li>
+                <!-- Dropdown Menu -->
+                <li class="nav-dropdown">
+                    <a href="#" id="category-btn">Categories ▼</a>
+                    <ul class="dropdown-menu" id="categoryDropdown">
+                        <li><a href="#beaches">Beaches</a></li>
+                        <li><a href="#mountains">Mountains</a></li>
+                        <li><a href="#deserts">Deserts</a></li>
+                        <li><a href="#forests">Forests</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <!-- Dark Mode Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark Mode">🌙</button>
+    </nav>
+
+    <!-- Main Gallery Section -->
+    <main>
+        <h2>Travel Gallery - Kaptai</h2>
+
+        <div class="gallery" id="galleryContainer">
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="small-footer">
+        <p>© 2026 We Wonder Wave  | University Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

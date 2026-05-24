@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Wonder Wave - Contact</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <!-- Prevent FOUC (white flash) before dark mode loads -->
+    <script>
+      (function() {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' && document.documentElement) {
+          document.documentElement.classList.add('dark-mode');
+          if (document.body) document.body.classList.add('dark-mode');
+        }
+      })();
+    </script>
+</head>
+
+<body>
+   <nav>
+        <div class="nav-logo">
+            <img src="images/map.jpg" alt="We Wonder Wave Logo" class="logo-img">
+            <h1>We Wonder Wave  </h1>
+        </div>
+
+        <div class="nav-center">
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+
+                <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="tips.html">Travel Tips</a></li>
+                <!-- Dropdown Menu -->
+                <li class="nav-dropdown">
+                    <a href="#" id="category-btn">Categories ▼</a>
+                    <ul class="dropdown-menu" id="categoryDropdown">
+                        <li><a href="#beaches">Beaches</a></li>
+                        <li><a href="#mountains">Mountains</a></li>
+                        <li><a href="#deserts">Deserts</a></li>
+                        <li><a href="#forests">Forests</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <!-- Dark Mode Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark Mode">🌙</button>
+    </nav>
+
+    <section class="contact-section">
+        <div class="contact-info">
+            <h2>Contact Me</h2>
+            <p><strong>📞 Phone:</strong> <span style="color:#0077cc;">018******</span></p>
+            <p><strong>✉ Email:</strong> <a href="mailto:wanderwave@gmail.com">wanderwave@gmail.com</a></p>
+            <p><strong>📍 Location:</strong> chattogram, Bangladesh</p>
+        </div>
+
+        <form id="contactForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+            <label for="subject">Subject (optional):</label>
+            <input type="text" id="subject">
+            <label for="message">Message:</label>
+            <textarea id="message" required></textarea>
+            <button type="submit">Send</button>
+            <p id="responseMsg" style="color:green;"></p>
+        </form>
+    </section>
+
+    <div class="small-footer">
+        <p>© 2026 Wonder Wave Blog</p>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        (function() {
+            function initContactForm() {
+                const contactForm = document.getElementById('contactForm');
+                const responseMsg = document.getElementById('responseMsg');
+
+                if (!contactForm || !responseMsg) {
+                    return;
+                }
+
+                contactForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const subject = document.getElementById('subject').value.trim();
+                    const message = document.getElementById('message').value.trim();
+
+                    if (!name || !email || !message) {
+                        return;
+                    }
+
+                    const newMsg = {
+                        id: Date.now().toString(),
+                        name: name,
+                        email: email,
+                        subject: subject || '(no subject)',
+                        message: message,
+                        date: new Date().toLocaleString('en-GB', {
+                            day: 'numeric', month: 'short', year: 'numeric',
+                            hour: '2-digit', minute: '2-digit'
+                        }),
+                        read: false
+                    };
+
+                    const existing = JSON.parse(localStorage.getItem('contact_messages') || '[]');
+                    existing.unshift(newMsg);
+                    localStorage.setItem('contact_messages', JSON.stringify(existing));
+                    responseMsg.textContent = 'Message sent!';
+                    contactForm.reset();
+                }, true);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initContactForm);
+            } else {
+                initContactForm();
+            }
+        })();
+    </script>
+</body>
+
+</html>

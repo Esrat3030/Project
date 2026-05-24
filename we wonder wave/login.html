@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Wonder Wave - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <!-- Prevent FOUC (white flash) before dark mode loads -->
+    <script>
+      (function() {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' && document.documentElement) {
+          document.documentElement.classList.add('dark-mode');
+          if (document.body) document.body.classList.add('dark-mode');
+        }
+      })();
+    </script>
+    <style>
+        body { min-height:100vh; display:flex; align-items:center; justify-content:center; background-color:#f0f2f8; margin:0; padding:1rem; box-sizing:border-box; }
+        .auth-card { background:#fff; border-radius:20px; padding:2rem; width:100%; max-width:480px; box-shadow:0 8px 32px rgba(0,0,0,0.12); position:relative; }
+        .close-btn { position:absolute; top:16px; right:16px; width:30px; height:30px; border-radius:50%; border:1.5px solid #dde1ec; background:#fff; color:#888; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+        .close-btn:hover { background:#f0f2f8; }
+        .auth-title { font-size:22px; font-weight:700; color:#1a1a2e; margin:0 0 6px; }
+        .auth-sub { font-size:13px; color:#888; margin:0 0 20px; }
+        .tab-wrap { display:grid; grid-template-columns:1fr 1fr; background:#eef1f8; border-radius:12px; padding:4px; margin-bottom:24px; }
+        .tab-btn { padding:10px; border:none; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; background:transparent; color:#888; }
+        .tab-btn.active { background:#4a90e2; color:#fff; box-shadow:0 2px 8px rgba(74,144,226,0.3); }
+        .tab-btn:hover:not(.active) { background:rgba(0,0,0,0.05); }
+        .form-container { display:none; }
+        .form-container.active { display:block; }
+        .field-label { font-size:13px; font-weight:600; color:#1a1a2e; display:block; margin:0 0 6px; }
+        .field-input { width:100%; background:#eef1f8; border:none; border-radius:10px; padding:12px 14px; font-size:14px; color:#1a1a2e; box-sizing:border-box; margin-bottom:16px; outline:none; transition:box-shadow 0.2s; }
+        .field-input:focus { box-shadow:0 0 0 2px #4a90e240; }
+        .field-input::placeholder { color:#aab0c4; }
+        .submit-btn { display:block; margin-left:auto; margin-top:8px; background:#4a90e2; color:#fff; border:none; border-radius:12px; padding:11px 28px; font-size:14px; font-weight:600; cursor:pointer; }
+        .submit-btn:hover { opacity:0.88; }
+        .auth-error { color:#e53e3e; font-size:12px; margin:-10px 0 12px; text-align:center; display:none; }
+        .auth-error.show { display:block; }
+        html.dark-mode body { background:#0d0d1a; }
+        html.dark-mode .auth-card { background:#1a1a2e; box-shadow:0 8px 32px rgba(0,0,0,0.5); }
+        html.dark-mode .auth-title { color:#e8e8f0; }
+        html.dark-mode .auth-sub { color:#aaa; }
+        html.dark-mode .tab-wrap { background:#0d0d1a; }
+        html.dark-mode .field-label { color:#e8e8f0; }
+        html.dark-mode .field-input { background:#0d0d1a; color:#e8e8f0; border:1px solid #333; }
+        html.dark-mode .close-btn { border-color:#333; background:#1a1a2e; color:#aaa; }
+    </style>
+</head>
+
+<body>
+    <div class="auth-card">
+        <button class="close-btn" onclick="window.location.href='index.html'">✕</button>
+        <h2 class="auth-title">Welcome back</h2>
+        <p class="auth-sub">Login or create a new travel profile.</p>
+        <div class="tab-wrap">
+            <button class="tab-btn active" id="loginTabBtn" onclick="switchTab('login')">Login</button>
+            <button class="tab-btn" id="signupTabBtn" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+        <div id="loginForm" class="form-container active">
+            <form onsubmit="handleLoginSubmit(event)">
+                <label class="field-label" for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" class="field-input" placeholder="Enter your username" autocomplete="username" required>
+                <label class="field-label" for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" class="field-input" placeholder="Enter your password" autocomplete="current-password" required>
+                <div id="loginError" class="auth-error"></div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+        <div id="signupForm" class="form-container">
+            <form onsubmit="handleSignupSubmit(event)">
+                <label class="field-label" for="signupName">Full Name</label>
+                <input type="text" id="signupName" class="field-input" placeholder="Enter your full name" autocomplete="name" required>
+                <label class="field-label" for="signupUsername">Username</label>
+                <input type="text" id="signupUsername" class="field-input" placeholder="Choose a username" autocomplete="username" required>
+                <label class="field-label" for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" class="field-input" placeholder="Enter your email" autocomplete="email" required>
+                <label class="field-label" for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" class="field-input" placeholder="Create a password" autocomplete="new-password" required>
+                <label class="field-label" for="signupRegion">Region</label>
+                <select id="signupRegion" class="field-input" required>
+                    <option value="">Select Your Region</option>
+                    <option value="Dhaka">Dhaka</option>
+                    <option value="Chattogram">Chattogram</option>
+                    <option value="Sylhet">Sylhet</option>
+                    <option value="Rajshahi">Rajshahi</option>
+                    <option value="Khulna">Khulna</option>
+                    <option value="Barishal">Barishal</option>
+                    <option value="Rangpur">Rangpur</option>
+                </select>
+                <div id="signupError" class="auth-error"></div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const loginTabBtn = document.getElementById('loginTabBtn');
+            const signupTabBtn = document.getElementById('signupTabBtn');
+            if (tab === 'login') {
+                loginForm.classList.add('active');
+                signupForm.classList.remove('active');
+                loginTabBtn.classList.add('active');
+                signupTabBtn.classList.remove('active');
+            } else {
+                signupForm.classList.add('active');
+                loginForm.classList.remove('active');
+                signupTabBtn.classList.add('active');
+                loginTabBtn.classList.remove('active');
+            }
+        }
+        function getRedirectUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const from = params.get('from');
+            return from || 'index.html';
+        }
+        function handleLoginSubmit(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const errorEl = document.getElementById('loginError');
+            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const user = users.find(u => u.username === username && u.password === password);
+            if (user) {
+                const userId = user.id || user.email || user.username || Date.now().toString();
+                const normalizedUser = { ...user, id: userId };
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('isAdmin', 'false');
+                localStorage.setItem('user', JSON.stringify(normalizedUser));
+                // Keep legacy/auth modules in sync: save a copy for other scripts
+                try {
+                    // current site auth helpers expect this key
+                    localStorage.setItem('auth_user', JSON.stringify(normalizedUser));
+                    // update unified users list used by `script.js`
+                    const unified = JSON.parse(localStorage.getItem('esrat-travel-blog-users') || '[]');
+                    if (!unified.some(u => String(u.email || u.username) === String(normalizedUser.email || normalizedUser.username))) {
+                        unified.push({ id: userId, name: normalizedUser.name || normalizedUser.username, email: normalizedUser.email || normalizedUser.username, region: normalizedUser.region || '' , password: normalizedUser.password || '' });
+                        localStorage.setItem('esrat-travel-blog-users', JSON.stringify(unified));
+                    }
+                    // set current-user pointer used by unified auth
+                    localStorage.setItem('currentUser', userId);
+                } catch (e) { /* non-fatal sync failure */ }
+                document.dispatchEvent(new CustomEvent('authStateChanged', { detail: { isLoggedIn: true, user: normalizedUser } }));
+                const redirectUrl = getRedirectUrl();
+                window.location.href = redirectUrl;
+                return;
+            }
+            errorEl.textContent = '❌ Incorrect username or password.';
+            errorEl.classList.add('show');
+        }
+        function handleSignupSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            const region = document.getElementById('signupRegion').value.trim();
+            const errorEl = document.getElementById('signupError');
+            errorEl.textContent = '';
+            errorEl.classList.remove('show');
+            if (!name || !username || !email || !password || !region) {
+                errorEl.textContent = '❌ All fields are required.';
+                errorEl.classList.add('show');
+                return;
+            }
+            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            if (users.some(u => u.username === username)) {
+                errorEl.textContent = '❌ Username already exists.';
+                errorEl.classList.add('show');
+                return;
+            }
+            const newUser = { id: Date.now().toString(), name: name, username: username, email: email, password: password, region: region };
+            users.push(newUser);
+            localStorage.setItem('registeredUsers', JSON.stringify(users));
+            // Mirror into unified users storage and set current user pointer for persistence
+            try {
+                const unified = JSON.parse(localStorage.getItem('esrat-travel-blog-users') || '[]');
+                if (!unified.some(u => String(u.email || u.username) === String(newUser.email || newUser.username))) {
+                    unified.push({ id: newUser.id, name: newUser.name, email: newUser.email, region: newUser.region || '', password: newUser.password });
+                    localStorage.setItem('esrat-travel-blog-users', JSON.stringify(unified));
+                }
+                localStorage.setItem('currentUser', newUser.id);
+                localStorage.setItem('auth_user', JSON.stringify(newUser));
+            } catch (e) { /* non-fatal sync failure */ }
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('isAdmin', 'false');
+            localStorage.setItem('user', JSON.stringify(newUser));
+            document.dispatchEvent(new CustomEvent('authStateChanged', { detail: { isLoggedIn: true, user: newUser } }));
+            const redirectUrl = getRedirectUrl();
+            window.location.href = redirectUrl;
+        }
+        document.getElementById('loginUsername').addEventListener('input', () => {
+            document.getElementById('loginError').classList.remove('show');
+        });
+        document.getElementById('loginPassword').addEventListener('input', () => {
+            document.getElementById('loginError').classList.remove('show');
+        });
+    </script>
+</body>
+
+</html>

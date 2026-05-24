@@ -1,0 +1,47 @@
+[
+    {
+        "title": "Sunny Beach Days",
+        "content": "Relaxing on the golden sands of patenga sea beach and enjoying the sea breeze. The perfect destination for beach lovers seeking tranquility and natural beauty.",
+        "image": "images/beach.jpg"
+    },
+    {
+        "title": "Mountain Adventures",
+        "content": "Exploring the beautiful Bandarban hills and foggy weather at winter. Trek through misty mountains and discover hidden waterfalls and local villages.",
+        "image": "images/mountain.jpeg"
+    },
+    {
+        "title": "Kaptai Lake Serenity",
+        "content": "The stunning Kaptai Lake surrounded by lush green hills and misty mountains. A perfect destination for nature lovers and adventure seekers. Watch the sunset reflect on the calm waters as the day comes to an end. Experience camping and boating in this pristine location.",
+        "image": "images/kaptai/1.jpeg"
+    },
+    {
+        "title": "Kaptai Lake at Dawn",
+        "content": "Experience the magical sunrise over Kaptai Lake. The early morning mist hovering over the water creates a mystical atmosphere. Perfect for photography and meditation.",
+        "image": "images/kaptai/2.jpeg"
+    },
+    {
+        "title": "Kaptai Lake Adventure",
+        "content": "Boating through the pristine waters of Kaptai Lake. Explore the hidden islands, local tribal villages, and experience the rich biodiversity. A must-visit destination for adventure enthusiasts.",
+        "image": "images/kaptai/3.jpeg"
+    },
+    {
+        "title": "Desert Journey",
+        "content": "A magical experience under a golden desert beside the sea. Explore vast sand dunes, experience desert camping, and enjoy traditional meals under the starlit sky.",
+        "image": "images/desert.jpeg"
+    },
+    {
+        "title": "Forest Escape",
+        "content": "Walking through enchanting forests which look more beautiful at evening. Discover rare flora and fauna, indigenous wildlife, and the serenity of nature at its best.",
+        "image": "images/forest.jpeg"
+    },
+    {
+        "title": "Bandarban Tribal Culture",
+        "content": "Discover the rich cultural heritage of Bandarban's tribal communities. Visit traditional villages, learn about local crafts, and experience authentic hill tribe cuisine.",
+        "image": "images/mountain.jpeg"
+    },
+    {
+        "title": "Chittagong Port City",
+        "content": "Explore the bustling port city of Chittagong, Bangladesh's second-largest city. Visit historic landmarks, vibrant markets, and experience the local maritime culture.",
+        "image": "images/beach.jpg"
+    }
+]

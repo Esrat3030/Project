@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Wonder Wave - Travel Tips</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <!-- Prevent FOUC (white flash) before dark mode loads -->
+    <script>
+      (function() {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' && document.documentElement) {
+          document.documentElement.classList.add('dark-mode');
+          if (document.body) document.body.classList.add('dark-mode');
+        }
+      })();
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="nav-logo">
+                <img src="images/map.jpg" alt="We Wonder Wave Logo" class="logo-img">
+                <h1>We Wonder Wave </h1>
+            </div>
+            <div class="nav-center">
+                <div class="menu-toggle" id="mobile-menu">☰</div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="tips.html" class="active">Travel Tips</a></li>
+                    <!-- Dropdown Menu -->
+                    <li class="nav-dropdown">
+                        <a href="#" id="category-btn">Categories ▼</a>
+                        <ul class="dropdown-menu" id="categoryDropdown">
+                            <li><a href="#beaches">Beaches</a></li>
+                            <li><a href="#mountains">Mountains</a></li>
+                            <li><a href="#deserts">Deserts</a></li>
+                            <li><a href="#forests">Forests</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <!-- Dark Mode Toggle Button -->
+            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark Mode">🌙</button>
+        </nav>
+
+        <div class="hero">
+            <h2>Essential Travel Tips & Advice</h2>
+            <p>Master these tips to make your travels smoother and more enjoyable</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Introduction Section -->
+        <section class="intro-section">
+            <h2>Travel Like a Pro</h2>
+            <p>Whether you're a seasoned traveler or embarking on your first adventure, these carefully curated travel tips will help you make the most of your journey. From practical advice to insider secrets, discover how to travel smarter, safer, and more enjoyably.</p>
+        </section>
+
+        <!-- Tips Grid Section -->
+        <section class="tips-section">
+            <h2>Travel Tips & Recommendations</h2>
+            <div class="tips-container">
+                <!-- Tip 1 -->
+                <div class="tip-card">
+                    <div class="tip-icon">📝</div>
+                    <h3>Keep Important Documents Secure</h3>
+                    <p>Always keep your passport, visas, travel insurance, and reservation confirmations in a secure place. Consider keeping digital copies in cloud storage as backup.</p>
+                    <ul>
+                        <li>Use a travel document organizer</li>
+                        <li>Keep originals in a hotel safe</li>
+                        <li>Scan documents to your phone</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="tip-card">
+                    <div class="tip-icon">💰</div>
+                    <h3>Exchange Currency Wisely</h3>
+                    <p>Exchange currency at local banks for better rates rather than at airports or currency exchanges. Avoid exchanging large amounts at once.</p>
+                    <ul>
+                        <li>Compare rates before exchanging</li>
+                        <li>Use ATMs for cash withdrawals</li>
+                        <li>Notify your bank of travel plans</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="tip-card">
+                    <div class="tip-icon">📱</div>
+                    <h3>Download Offline Maps</h3>
+                    <p>Download offline maps before traveling. This ensures you won't get lost without internet connection and helps avoid expensive roaming charges.</p>
+                    <ul>
+                        <li>Use Google Maps offline feature</li>
+                        <li>Download multiple map apps</li>
+                        <li>Mark important locations</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 4 -->
+                <div class="tip-card">
+                    <div class="tip-icon">🏨</div>
+                    <h3>Choose Strategic Accommodations</h3>
+                    <p>Book accommodations near public transport for easy access to attractions and reduced transportation costs. Location is key to a successful trip.</p>
+                    <ul>
+                        <li>Check nearby metro/bus stations</li>
+                        <li>Read reviews carefully</li>
+                        <li>Verify cancellation policies</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 5 -->
+                <div class="tip-card">
+                    <div class="tip-icon">🍽️</div>
+                    <h3>Try Local Street Food</h3>
+                    <p>Experience authentic local cuisine by trying street food. It's affordable, delicious, and a great way to connect with local culture.</p>
+                    <ul>
+                        <li>Watch for busy food stalls</li>
+                        <li>Start with small portions</li>
+                        <li>Follow local recommendations</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 6 -->
+                <div class="tip-card">
+                    <div class="tip-icon">🎒</div>
+                    <h3>Pack Light & Smart</h3>
+                    <p>Pack only the essentials to avoid heavy luggage fees and make traveling easier. Roll your clothes and use packing cubes for organization.</p>
+                    <ul>
+                        <li>Use compression cubes</li>
+                        <li>Wear bulky items while traveling</li>
+                        <li>Leave room for souvenirs</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 7 -->
+                <div class="tip-card">
+                    <div class="tip-icon">🗺️</div>
+                    <h3>Learn Basic Local Phrases</h3>
+                    <p>Learning a few basic phrases in the local language shows respect and can open doors. Locals appreciate the effort even if you're not fluent.</p>
+                    <ul>
+                        <li>Learn hello and thank you</li>
+                        <li>Use translation apps</li>
+                        <li>Be patient with language barriers</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 8 -->
+                <div class="tip-card">
+                    <div class="tip-icon">🌅</div>
+                    <h3>Wake Up Early for Magic Moments</h3>
+                    <p>The early morning hours offer the best light for photography and fewer crowds at popular destinations. Sunrise is often more beautiful than sunset.</p>
+                    <ul>
+                        <li>Visit attractions at opening time</li>
+                        <li>Experience local morning culture</li>
+                        <li>Get better photos and fewer tourists</li>
+                    </ul>
+                </div>
+
+                <!-- Tip 9 -->
+                <div class="tip-card">
+                    <div class="tip-icon">🏥</div>
+                    <h3>Get Comprehensive Travel Insurance</h3>
+                    <p>Always purchase travel insurance covering medical emergencies, trip cancellations, and lost luggage. It's a safety net you hope you never need.</p>
+                    <ul>
+                        <li>Compare multiple policies</li>
+                        <li>Check coverage details</li>
+                        <li>Keep policy documents handy</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Tips Section -->
+        <section class="quick-tips">
+            <h2>Quick Tips at a Glance</h2>
+            <div class="tips-checklist">
+                <label class="checklist-item">
+                    <input type="checkbox"> Research your destination before traveling
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Create a travel itinerary (but stay flexible!)
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Inform someone of your travel plans
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Back up all important data
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Check weather and pack accordingly
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Take travel-size toiletries
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Use airport lounges if available
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Keep valuables in a money belt
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Stay hydrated throughout your journey
+                </label>
+                <label class="checklist-item">
+                    <input type="checkbox"> Take time to enjoy the moment, not just photographs
+                </label>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 We Wonder Wave  | University Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
+
+    <script>
+        // Checklist functionality for travel tips
+        document.addEventListener("DOMContentLoaded", () => {
+            const checklistItems = document.querySelectorAll(".checklist-item input[type='checkbox']");
+            const checklistKey = "travel-tips-checklist";
+            
+            // Load saved checklist state
+            const savedChecklist = JSON.parse(localStorage.getItem(checklistKey) || "{}");
+            checklistItems.forEach((checkbox, index) => {
+                if (savedChecklist[index]) {
+                    checkbox.checked = true;
+                }
+                
+                // Save state when checkbox changes
+                checkbox.addEventListener("change", () => {
+                    const state = {};
+                    checklistItems.forEach((cb, i) => {
+                        state[i] = cb.checked;
+                    });
+                    localStorage.setItem(checklistKey, JSON.stringify(state));
+                });
+            });
+        });
+    </script>

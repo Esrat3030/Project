@@ -1,0 +1,27 @@
+[
+    {
+        "title": "Kaptai Lake View",
+        "category": "Kaptai",
+        "image": "images/kaptai/1.jpeg"
+    },
+    {
+        "title": "Kaptai Lake Sunrise",
+        "category": "Kaptai",
+        "image": "images/kaptai/2.jpeg"
+    },
+    {
+        "title": "Kaptai Lake Landscape",
+        "category": "Kaptai",
+        "image": "images/kaptai/3.jpeg"
+    },
+    {
+        "title": "Kaptai Lake Reflection",
+        "category": "Kaptai",
+        "image": "images/kaptai/5.jpeg"
+    },
+    {
+        "title": "Kaptai Lake Serenity",
+        "category": "Kaptai",
+        "image": "images/kaptai/6.jpeg"
+    }
+]

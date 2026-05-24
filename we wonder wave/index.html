@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Wonder Wave - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="stylesheet" href="comments.css">
+    <!-- Prevent FOUC (white flash) before dark mode loads -->
+    <script>
+      (function() {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'dark' && document.documentElement) {
+          document.documentElement.classList.add('dark-mode');
+          if (document.body) document.body.classList.add('dark-mode');
+        }
+      })();
+    </script>
+
+
+<body>
+    <header>
+        <nav>
+            <div class="nav-logo">
+                <img src="images/map.jpg" alt="We Wonder Wave Logo" class="logo-img">
+                <h1>We Wonder Wave </h1>
+            </div>
+            <div class="nav-center">
+                <div class="menu-toggle" id="mobile-menu">☰</div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="tips.html">Travel Tips</a></li>
+                    <!-- Dropdown Menu -->
+                    <li class="nav-dropdown">
+                        <a href="#" id="category-btn">Categories ▼</a>
+                        <ul class="dropdown-menu" id="categoryDropdown">
+                            <li><a href="#beaches">Beaches</a></li>
+                            <li><a href="#mountains">Mountains</a></li>
+                            <li><a href="#deserts">Deserts</a></li>
+                            <li><a href="#forests">Forests</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <!-- Dark Mode Toggle Button -->
+            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Dark Mode">🌙</button>
+        </nav>
+
+        <div class="hero">
+            <h2>Explore The World With Me</h2>
+            <p>Sharing stories and adventures from my travels</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro-section">
+            <h2>Welcome to My Travel Journey</h2>
+            <p>"Hi! We are a passionate team of travelers exploring the beauty of our world. From pristine beaches to misty mountains, from golden deserts to enchanting forests — every destination has a story to tell. Join us as we share our adventures, travel tips, and the beautiful moments we capture along the way. Whether you're looking for travel inspiration or practical advice, you'll find it here. Let's explore together!"</p>
+            <p>Whether you're looking for travel inspiration or practical advice, you'll find it here. Let's explore together!</p>
+        </section>
+
+        
+
+        <section class="highlights-section">
+            <h2>Featured Destinations</h2>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <img src="images/beach.jpg" alt="Sunny Beach Days">
+                    <h3>Beach Paradise</h3>
+                </div>
+                <div class="destination-card">
+                    <img src="images/mountain.jpeg" alt="Mountain Adventures">
+                    <h3>Mountain Views</h3>
+                </div>
+                <div class="destination-card">
+                    <img src="images/desert.jpeg" alt="Desert Journey">
+                    <h3>Desert Magic</h3>
+                </div>
+                <div class="destination-card">
+                    <img src="images/forest.jpeg" alt="Forest Escape">
+                    <h3>Forest Escape</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Features Section - Motivational Quotes Only -->
+        <section class="interactive-section">
+            <div class="interactive-container">
+                <!-- Dynamic Text Change -->
+                <div class="feature-card">
+                    <h3>💬 Travel Inspiration</h3>
+                    <p id="motivationalText" class="motivational-quote">Click to inspire yourself</p>
+                    <button class="feature-btn" id="new-quote-btn">✨ Get Inspired</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured">
+            <h2>Featured Posts</h2>
+            <div class="card-container" id="featured-posts">
+                <!-- Featured posts will load from posts.json -->
+            </div>
+            <a href="blog.html" class="see-more-btn">See more</a>
+        </section>
+    </main>
+</head>
+    <footer>
+        <p>© 2026 We Wonder Wave  | University Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script src="comments.js"></script>
+</body>
+
+</html>
